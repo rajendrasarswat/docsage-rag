@@ -1,0 +1,286 @@
+{
+  "encoder": "wordllama",
+  "candidates": 50,
+  "corpus": {
+    "articles": 48,
+    "chunks": 2169,
+    "tune_q": 5397,
+    "test_q": 5173,
+    "avg_chunk_chars": 796.4
+  },
+  "baselines_default": {
+    "BM25": {
+      "R@1": 0.7897,
+      "R@3": 0.9095,
+      "R@5": 0.936,
+      "R@10": 0.9611,
+      "MRR@10": 0.8541,
+      "n": 5173
+    },
+    "Dense": {
+      "R@1": 0.4914,
+      "R@3": 0.6814,
+      "R@5": 0.7535,
+      "R@10": 0.8334,
+      "MRR@10": 0.6036,
+      "n": 5173
+    },
+    "Hybrid-RRF": {
+      "R@1": 0.6482,
+      "R@3": 0.8303,
+      "R@5": 0.8836,
+      "R@10": 0.9376,
+      "MRR@10": 0.7495,
+      "n": 5173
+    },
+    "Hybrid-Weighted": {
+      "R@1": 0.7837,
+      "R@3": 0.9118,
+      "R@5": 0.941,
+      "R@10": 0.9664,
+      "MRR@10": 0.8523,
+      "n": 5173
+    }
+  },
+  "grid": {
+    "bm25": [
+      [
+        0.8312,
+        0.6,
+        0.1
+      ],
+      [
+        0.8304,
+        0.6,
+        0.2
+      ],
+      [
+        0.8302,
+        0.6,
+        0.3
+      ],
+      [
+        0.8298,
+        0.6,
+        0.5
+      ],
+      [
+        0.8297,
+        0.45,
+        0.3
+      ]
+    ],
+    "dense_weight": [
+      [
+        0.8362,
+        0.1
+      ],
+      [
+        0.8376,
+        0.2
+      ],
+      [
+        0.8363,
+        0.3
+      ],
+      [
+        0.8328,
+        0.35
+      ],
+      [
+        0.8293,
+        0.4
+      ],
+      [
+        0.8132,
+        0.5
+      ],
+      [
+        0.7936,
+        0.6
+      ]
+    ],
+    "rrf_k": [
+      [
+        0.7504,
+        5
+      ],
+      [
+        0.7392,
+        10
+      ],
+      [
+        0.7314,
+        20
+      ],
+      [
+        0.7268,
+        40
+      ],
+      [
+        0.7245,
+        60
+      ],
+      [
+        0.723,
+        100
+      ]
+    ]
+  },
+  "best_params": {
+    "k1": 0.6,
+    "b": 0.1,
+    "dense_weight": 0.2,
+    "rrf_k": 5
+  },
+  "tuned": {
+    "BM25": {
+      "R@1": 0.7991,
+      "R@3": 0.9105,
+      "R@5": 0.9378,
+      "R@10": 0.9644,
+      "MRR@10": 0.8599,
+      "n": 5173
+    },
+    "Hybrid-RRF": {
+      "R@1": 0.6741,
+      "R@3": 0.8842,
+      "R@5": 0.9341,
+      "R@10": 0.9658,
+      "MRR@10": 0.7834,
+      "n": 5173
+    },
+    "Hybrid-Weighted": {
+      "R@1": 0.8063,
+      "R@3": 0.92,
+      "R@5": 0.9474,
+      "R@10": 0.9693,
+      "MRR@10": 0.8677,
+      "n": 5173
+    }
+  },
+  "fusion_choice": "weighted",
+  "ltr": {
+    "R@1": 0.8388,
+    "R@3": 0.9362,
+    "R@5": 0.9544,
+    "R@10": 0.9741,
+    "MRR@10": 0.89,
+    "n": 5173
+  },
+  "ltr_best_iter": 125,
+  "ltr_feature_gain": [
+    [
+      "bm25_rel",
+      0.6969
+    ],
+    [
+      "fused_pos",
+      0.1957
+    ],
+    [
+      "log_bm25_rank",
+      0.0199
+    ],
+    [
+      "sent_dense_gap",
+      0.0132
+    ],
+    [
+      "sent_idf_cov",
+      0.0124
+    ],
+    [
+      "dense_gap",
+      0.0094
+    ],
+    [
+      "log_dense_rank",
+      0.0077
+    ],
+    [
+      "dense_rel",
+      0.0071
+    ],
+    [
+      "sent_dense",
+      0.0064
+    ],
+    [
+      "bigram",
+      0.0053
+    ]
+  ],
+  "ci_mrr": {
+    "hybrid_minus_bm25": [
+      0.004802693856071974,
+      0.010429233827044575
+    ],
+    "ltr_minus_hybrid": [
+      0.018583579575267184,
+      0.026071871576776855
+    ],
+    "ltr_minus_bm25": [
+      0.026325646519320407,
+      0.03385178191709702
+    ]
+  },
+  "budget_2000": {
+    "BM25": 0.9003,
+    "Hybrid": 0.9105,
+    "Hybrid+LTR": 0.9238
+  },
+  "glossary": {
+    "acronyms_mined": 100,
+    "definitions_mined": 23,
+    "sample": {
+      "NFL": "National Football League",
+      "AFC": "American Football Conference",
+      "NFC": "National Football Conference",
+      "MVP": "Most Valuable Player",
+      "ASL": "American Sign Language",
+      "CMHI": "Children's Memorial Health Institute",
+      "WSE": "Warsaw Stock Exchange",
+      "AC": "alternating current",
+      "OAP": "Office of Alien Property",
+      "GTCS": "General Teaching Council for Scotland",
+      "ITE": "Initial Teacher Education",
+      "CBD": "Central business districts"
+    },
+    "affected_questions": 112,
+    "without": {
+      "R@1": 0.7946,
+      "R@3": 0.8929,
+      "R@5": 0.9375,
+      "R@10": 0.9643,
+      "MRR@10": 0.8546,
+      "n": 112
+    },
+    "with": {
+      "R@1": 0.7946,
+      "R@3": 0.9375,
+      "R@5": 0.9732,
+      "R@10": 0.9732,
+      "MRR@10": 0.8701,
+      "n": 112
+    }
+  },
+  "chunk_size": {
+    "400": {
+      "chunks": 5244,
+      "R@5": 0.926,
+      "answer_in_2000_chars": 0.9389
+    },
+    "900": {
+      "chunks": 2169,
+      "R@5": 0.9474,
+      "answer_in_2000_chars": 0.9105
+    },
+    "1500": {
+      "chunks": 1250,
+      "R@5": 0.9548,
+      "answer_in_2000_chars": 0.8394
+    }
+  },
+  "runtime_s": 190.6
+}

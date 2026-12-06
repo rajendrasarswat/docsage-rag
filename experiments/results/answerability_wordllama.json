@@ -1,0 +1,68 @@
+{
+  "encoder": "wordllama",
+  "abstention": {
+    "features": [
+      "top_rerank",
+      "margin",
+      "top_bm25_idf_norm",
+      "top_dense",
+      "dense_spread",
+      "oov",
+      "top_idf_cov",
+      "top_sent_idf_cov",
+      "top_sent_dense",
+      "n_strong",
+      "q_len"
+    ],
+    "train_n": 10794,
+    "eval_n": 10346,
+    "auroc_eval": 0.9803,
+    "threshold": 0.3467,
+    "inscope_answered_eval": 0.9474,
+    "oos_refused_eval": 0.9072,
+    "heuristic_auroc_eval": 0.964,
+    "threshold_curve": {
+      "0.05": {
+        "inscope_answered": 0.9911,
+        "oos_refused": 0.6497
+      },
+      "0.1": {
+        "inscope_answered": 0.9834,
+        "oos_refused": 0.7593
+      },
+      "0.15": {
+        "inscope_answered": 0.9783,
+        "oos_refused": 0.8165
+      },
+      "0.2": {
+        "inscope_answered": 0.9714,
+        "oos_refused": 0.85
+      },
+      "0.25": {
+        "inscope_answered": 0.9635,
+        "oos_refused": 0.8732
+      },
+      "0.3": {
+        "inscope_answered": 0.9528,
+        "oos_refused": 0.8925
+      },
+      "0.35": {
+        "inscope_answered": 0.9472,
+        "oos_refused": 0.9074
+      },
+      "0.5": {
+        "inscope_answered": 0.9205,
+        "oos_refused": 0.9405
+      }
+    },
+    "auroc_single_top_rerank": 0.9584,
+    "auroc_single_oov": 0.7474,
+    "auroc_single_top_sent_idf_cov": 0.9595
+  },
+  "extractive": {
+    "n": 5173,
+    "answer_in_top5_context": 0.9646,
+    "answer_in_top1_sentence": 0.7516,
+    "answer_in_top2_sentences": 0.831
+  }
+}

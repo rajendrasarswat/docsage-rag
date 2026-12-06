@@ -1,0 +1,11 @@
+[
+  {"question": "What is the minimum age for an applicant?", "key_facts": "21 years | 18 years", "source_page": "1"},
+  {"question": "What is the maximum LTV for a loan of Rs 50 lakh?", "key_facts": "80%", "source_page": "1"},
+  {"question": "What is the FOIR limit for someone earning Rs 80,000 a month?", "key_facts": "60%", "source_page": "2"},
+  {"question": "How much is the processing fee?", "key_facts": "0.50% | Rs 5,000", "source_page": "2"},
+  {"question": "Is there a prepayment penalty on floating rate home loans?", "key_facts": "No prepayment penalty", "source_page": "2"},
+  {"question": "What bureau score is needed for standard approval?", "key_facts": "700", "source_page": "2"},
+  {"question": "How is variable pay treated in income assessment?", "key_facts": "50% | last two years", "source_page": "2"},
+  {"question": "Who approves deviations from the policy?", "key_facts": "Credit Committee", "source_page": "1"},
+  {"question": "What is the interest rate on car loans?", "key_facts": "", "source_page": ""}
+]
