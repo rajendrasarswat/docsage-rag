@@ -3,18 +3,18 @@
 Ask questions about any set of PDFs / DOCX / Markdown files and get **cited answers** — or an honest
 *"I could not find this in the indexed documents"* when the evidence is not there.
 
-DocSage grew out of a credit-policy assistant I built for a housing-finance client. That system worked, but
-much of its accuracy came from hand-written domain knowledge: credit-policy keyword weights, a concept map of
-policy terms, section priors. This project removes every domain-specific piece and **learns or tunes it from
-data**, so the same pipeline works on any corpus (no client code or data is included here):
+Most RAG demos stop at "embed chunks, retrieve top-k, ask the LLM". DocSage is built around the parts that
+decide whether such a system can be trusted on real documents. **Nothing in it is specific to one domain.**
+Ranking is learned and domain vocabulary is mined from the corpus, so it works on any document set.
 
-| Client build (single domain)                  | DocSage (any domain)                                                     |
-|-----------------------------------------------|---------------------------------------------------------------------------|
-| hand-tuned credit keyword weights for ranking | **LightGBM LambdaRank reranker** on 25 domain-agnostic features           |
-| hand-written concept map / acronym list       | **glossary mined from the corpus** (acronym ⇄ long form, definitions)     |
-| fixed "answer anyway" behaviour               | **calibrated answerability model** that abstains on out-of-scope questions |
-| OpenAI only                                   | OpenAI, Groq or local Ollama — or **extractive mode with no API key**     |
-| a fixed question set for one policy           | eval harness for **any** JSON/CSV question set + reproducible benchmark   |
+| Problem in typical RAG                            | What DocSage does                                                         |
+|---------------------------------------------------|---------------------------------------------------------------------------|
+| top-k by one similarity score                     | **hybrid BM25 + dense retrieval**, tuned fusion, **LightGBM LambdaRank reranker** on 25 domain-agnostic features |
+| acronyms / jargon the retriever doesn't know      | **glossary mined from the corpus** (acronym ⇄ long form, definitions) for query expansion |
+| the LLM answers even when the evidence is missing | **calibrated answerability model** that abstains on out-of-scope questions |
+| tables and headings lost during PDF parsing       | layout-aware parsing: tables → Markdown, heading hierarchy → section-aware chunks |
+| locked to one LLM vendor / needs a paid key       | OpenAI, Groq or local Ollama — or **extractive mode with no API key**     |
+| "it looks right" as the only evaluation           | reproducible benchmark + eval harness for **any** JSON/CSV question set   |
 
 ## Pipeline
 

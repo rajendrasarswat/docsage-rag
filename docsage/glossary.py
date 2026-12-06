@@ -1,8 +1,7 @@
 """Corpus-induced glossary.
 
-The client build shipped a hand-written credit-policy concept map and keyword
-weights (FOIR, LTV, CIBIL …). Here the equivalent knowledge is *mined from the
-indexed documents* so it works for any domain:
+Domain vocabulary (acronyms, defined terms) is *mined from the indexed
+documents* instead of being written by hand, so it works for any domain:
 
 * acronym ⇄ long form pairs: ``Loan to Value (LTV)`` / ``LTV (Loan to Value)``
 * defined terms: ``"Net Income" means …`` / ``X is defined as …``

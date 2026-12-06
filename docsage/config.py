@@ -1,8 +1,8 @@
 """Runtime settings.
 
-Everything that the original client build hard-coded for one domain (keyword
-weights, concept maps, section priors) is either learned from the indexed
-corpus or exposed here, so the same pipeline works for any document set.
+Nothing here is tied to one domain: ranking weights are learned, domain terms
+are mined from the indexed corpus, and the remaining knobs are exposed below,
+so the same pipeline works for any document set.
 
 Values are read, in order of precedence, from environment variables
 (``DOCSAGE_<FIELD>``), an optional ``config.json`` and the defaults below.

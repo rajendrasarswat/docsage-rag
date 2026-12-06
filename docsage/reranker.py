@@ -2,10 +2,9 @@
 
 ``LTRReranker`` – a LightGBM LambdaRank model over ~25 *domain-agnostic*
 query–chunk features (lexical scores, ranks, term coverage, proximity, best
-matching sentence, answer-type cues). It replaces the hand-tuned credit-policy
-keyword weights of the client build and is trained once on public QA data
-(see ``experiments/train_reranker.py``); because no feature names a word or a
-domain it transfers to any corpus.
+matching sentence, answer-type cues). Instead of hand-tuned keyword weights it is
+trained once on public QA data (see ``experiments/run_benchmark.py``); because no
+feature names a word or a domain it transfers to any corpus.
 
 ``CrossEncoderReranker`` – optional sentence-transformers cross-encoder.
 """
